@@ -7,10 +7,13 @@ import java.awt.SystemTray;
 import java.awt.TrayIcon;
 import java.awt.image.BufferedImage;
 
+/**
+ * Manages desktop notifications using system tray.
+ * Provides notifications for application events like autosaving.
+ */
 public final class Desktop implements AutoCloseable {
 
     private TrayIcon icon;
-
     /**
      * Shows a system tray notification with the given title and message.
      * @param title the title of the notification
@@ -66,6 +69,9 @@ public final class Desktop implements AutoCloseable {
         showNotification("PaintApp autosave", message);
     }
 
+    /**
+     * Removes the application's notification icon from the system tray.
+     */
     @Override
     public void close() {
         EventQueue.invokeLater(() -> {

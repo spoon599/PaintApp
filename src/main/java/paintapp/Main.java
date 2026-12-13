@@ -45,6 +45,9 @@ import paintapp.services.WebServer;
 import java.nio.file.Path;
 import java.util.ArrayList;
 
+/**
+ * Starts the JavaFX application.
+ */
 public class Main extends Application {
 
     private final ButtonType saveButton = new ButtonType("Save");
@@ -90,19 +93,19 @@ public class Main extends Application {
         toolbar.getAutosaveEnabledCheckBox().setOnAction(event -> {
             boolean enabled =
                 toolbar.getAutosaveEnabledCheckBox().isSelected();
-        
+
             // restart the countdown when the setting changes
             autosaveSecondsRemaining = AUTOSAVE_INTERVAL_SECONDS;
-        
+
             toolbar.getAutosaveCountdownLabel().setText(
                 enabled ? "Autosave in: 60 s" : "Autosave off"
             );
-        
+
             activityLogger.log(
                 "application",
                 "Autosave " + (enabled ? "enabled" : "disabled")
             );
-        
+
             if (toolbar.getNotificationsEnabledCheckBox().isSelected()) {
                 desktop.showAutosaveNotification(
                     enabled ? "Autosave enabled." : "Autosave disabled."
@@ -114,12 +117,12 @@ public class Main extends Application {
         toolbar.getNotificationsEnabledCheckBox().setOnAction(event -> {
             boolean enabled =
                 toolbar.getNotificationsEnabledCheckBox().isSelected();
-        
+
             activityLogger.log(
                 "application",
                 "Autosave notifications " + (enabled ? "enabled" : "disabled")
             );
-        
+
             if (enabled) {
                 desktop.showAutosaveNotification("Notifications enabled.");
             }
@@ -203,13 +206,13 @@ public class Main extends Application {
                     instanceof ImageTab selectedTab) {
                 var controller = selectedTab.getImageController();
                 var files = selectedTab.getFileService();
-                    
+
                 try {
                     boolean saved = files.saveImage(
                         stage,
                         controller.getModifiedImage()
                     );
-                
+
                     if (saved) {
                         controller.getDrawingCanvas().setModified(false);
                         selectedTab.setText(files.getFileName());
@@ -232,13 +235,13 @@ public class Main extends Application {
                     instanceof ImageTab selectedTab) {
                 var controller = selectedTab.getImageController();
                 var files = selectedTab.getFileService();
-                    
+
                 try {
                     boolean saved = files.saveImageAs(
                         stage,
                         controller.getModifiedImage()
                     );
-                
+
                     if (saved) {
                         controller.getDrawingCanvas().setModified(false);
                         selectedTab.setText(files.getFileName());
@@ -437,7 +440,7 @@ public class Main extends Application {
                     instanceof ImageTab selectedTab)) {
                 return;
             }
-        
+
             Alert confirmation = new Alert(AlertType.CONFIRMATION);
             confirmation.initOwner(stage);
             confirmation.setTitle("Clear Canvas");
@@ -446,9 +449,9 @@ public class Main extends Application {
                 "This will replace the image and all drawings with white. "
                 + "You can undo this action."
             );
-        
+
             Optional<ButtonType> result = confirmation.showAndWait();
-        
+
             if (result.isPresent() && result.get() == ButtonType.OK) {
                 selectedTab.getImageController().clearCanvas();
             }
@@ -473,7 +476,7 @@ public class Main extends Application {
             Alert about = new Alert(AlertType.INFORMATION);
             about.setTitle("About");
             about.setHeaderText("Nolan's Pain(t)");
-            about.setContentText("Version 0.3.0");
+            about.setContentText("Version 1.0.0");
             about.showAndWait();
         });
 
@@ -492,7 +495,7 @@ public class Main extends Application {
         for (Menu currentMenu : menu.getMenuBar().getMenus()) {
             setupMenuLogging(currentMenu, tabPane);
         }
-        
+
         // create the scene and set it on the stage
         Scene scene = new Scene(root, 1500, 800); // parent to root and set dimensions to 1500x800
         stage.setTitle("Nolan's Pain(t)");
@@ -501,7 +504,7 @@ public class Main extends Application {
             event.consume(); // overrides default window closing
             attemptExit(stage, tabPane);
         });
-        
+
         stage.show();
         setupAutosave(tabPane, toolbar);
         setupWebServer(tabPane);
@@ -610,7 +613,7 @@ public class Main extends Application {
         }
     }
 
-    /** 
+    /**
      * Connects a tab's canvas to the shared color picker.
      * @param tab the image tab to configure
      * @param toolbar the shared drawing controls
@@ -933,5 +936,5 @@ public class Main extends Application {
         webRefreshTimer.setCycleCount(Timeline.INDEFINITE);
         webRefreshTimer.play();
     }
-    
+
 }

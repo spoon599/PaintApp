@@ -1,14 +1,33 @@
-Nolan's Pain(t) Version 0.6.0 -  11/13/2026
+Nolan's Pain(t) Version 1.0.0 - 11/13/2026
 
-New features:
-
-  * Image Rotation
+Features:
+  * Opening and Saving Images
+  * Multiple Image Tabs
+  * Freehand Drawing
+  * Shape Drawing
+  * Adjustable Line Width and Color
+  * Customizable Star Points
+  * Image Selection
+  * Copy and Paste
+  * Undo and Redo
+  * Autosaving and Backup Files
+  * Unsaved Changes Warnings
+  * Activity Logging
+  * Web Image Gallery
+  * Image Rotation and Flipping
   * Tool Icons
-  * Desktop Notifcations
+  * Desktop Notifications
   * Threaded Logging
 
 GitHub Repository:
-https://github.com/spoon599/PaintApp
+https://github.com/spoon593/PaintApp
 
 GitHub Release:
-https://github.com/spoon599/PaintApp/releases/tag/v0.6.0
+https://github.com/spoon593/PaintApp/releases/tag/v1.0.0
+
+Final Demo Video:
+
+Requirements:
+  * Java 21
+  * JavaFX 21.0.8
+  * Maven

@@ -16,8 +16,12 @@ import javafx.scene.control.CheckBox;
 import paintapp.classes.DrawingCanvas.DrawingTool;
 import javafx.beans.binding.Bindings;
 
+/**
+ * Creates and manages the application's drawing toolbar.
+ * Provides controls for drawing tools, colors, line widths, shape properties, and autosave preferences.
+ */
 public class CustomToolBar {
-    
+
     private final ToolBar toolBar;
     private final Slider lineWidthSlider;
     private final ColorPicker colorPicker;
@@ -29,10 +33,13 @@ public class CustomToolBar {
 
     private final CheckBox showAutosaveCheckBox;
     private final Label autosaveCountdownLabel;
-    
+
     private final CheckBox autosaveEnabledCheckBox;
     private final CheckBox notificationsEnabledCheckBox;
-    
+
+    /**
+     * Initializes the toolbar, configures default control values, and connects drawing tool buttons to the tool selector.
+     */
     public CustomToolBar() {
 
         colorPicker = new ColorPicker(Color.BLACK);
@@ -44,13 +51,13 @@ public class CustomToolBar {
                 colorPicker.valueProperty()
             )
         );
-        
+
         lineWidthSlider = new Slider(
             1, // min
             20, // max
             3 // start
         );
-        
+
         Label colorLabel = new Label("Color:");
         Label lineWidthLabel = new Label("Line Width:");
         Label lineWidthValueLabel = new Label();
@@ -86,7 +93,7 @@ public class CustomToolBar {
 
         notificationsEnabledCheckBox = new CheckBox("Autosave notifications");
         notificationsEnabledCheckBox.setSelected(true); // default to notifications enabled
-        
+
         autosaveEnabledCheckBox.setTooltip(
             new javafx.scene.control.Tooltip(
                 "Save backup copies automatically"
@@ -171,7 +178,7 @@ public class CustomToolBar {
      */
     private void addToolButtons() {
         ToggleGroup group = new ToggleGroup();
-    
+
         for (DrawingTool tool : DrawingTool.values()) {
             String icon = switch (tool) {
                 case PENCIL -> "✎";
@@ -188,33 +195,33 @@ public class CustomToolBar {
                 case SELECT -> "⬚";
                 case COLOR_GRABBER -> "⚗";
             };
-        
+
             ToggleButton button = new ToggleButton(icon);
             button.setToggleGroup(group);
             button.setMinWidth(32);
-        
+
             // show the tool name on hover
             String name = tool.toString().replace('_', ' ');
             button.setTooltip(new Tooltip(name));
             button.setAccessibleText(name);
-        
+
             // show which tool is currently selected
             button.setSelected(tool == toolSelector.getValue());
-        
+
             // change tools when the button is clicked
             button.setOnAction(event -> {
                 toolSelector.setValue(tool);
-            
+
                 // keep the active tool button selected
                 button.setSelected(true);
             });
-        
+
             // update the buttons when the dropdown changes
             toolSelector.valueProperty().addListener(
                 (observable, oldValue, newValue) ->
                     button.setSelected(tool == newValue)
             );
-        
+
             // put tool buttons at the start of the toolbar
             toolBar.getItems().add(tool.ordinal(), button);
         }

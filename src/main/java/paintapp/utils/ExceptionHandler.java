@@ -1,7 +1,14 @@
 package paintapp.utils;
 
+/**
+ * Provides formatted exception reporting for application errors.
+ */
 public class ExceptionHandler {
-    
+
+    /**
+     * Prints a formatted exception message to the standard error stream, including the method, source file, and line number.
+     * @param e the exception to report
+     */
     public static void printFormattedException(Exception e) {
         StackTraceElement trace = e.getStackTrace()[0];
         System.err.println("""

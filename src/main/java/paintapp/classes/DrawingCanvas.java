@@ -7,6 +7,10 @@ import javafx.scene.paint.Color;
 import paintapp.classes.overrides.Canvas;
 import paintapp.utils.StarGeometry;
 
+/**
+ * Manages drawing operations and mouse gestures on a canvas.
+ * Supports freehand drawing, geometric shapes, configurable drawing properties, and modification tracking.
+ */
 public class DrawingCanvas extends Canvas {
 
     private WritableImage drawingBeforeGesture;
@@ -36,7 +40,7 @@ public class DrawingCanvas extends Canvas {
 
         this.setOnMousePressed(event -> {
             historyRecorded = false;
-            
+
             startX = event.getX();
             startY = event.getY();
 
@@ -121,13 +125,19 @@ public class DrawingCanvas extends Canvas {
     public void clearDrawings() {
         GraphicsContext graphics = this.getGraphicsContext2D();
         graphics.clearRect(
-            0, 
-            0, 
-            this.getWidth(), 
+            0,
+            0,
+            this.getWidth(),
             this.getHeight()
         );
     }
 
+    /**
+     * Resizes the drawing canvas to the specified dimensions.
+     *
+     * @param width the new width in pixels
+     * @param height the new height in pixels
+     */
     public void resizeDrawing(double width, double height) {
         WritableImage oldDrawing = new WritableImage(
             (int) getWidth(),
@@ -144,15 +154,31 @@ public class DrawingCanvas extends Canvas {
         graphics.drawImage(oldDrawing, 0, 0);
     }
 
+    /**
+     * Sets the width used for subsequent drawing operations.
+     * @param width the line width in pixels
+     */
     public void setLineWidth(double width) {
         this.getGraphicsContext2D().setLineWidth(width);
     }
+    /**
+     * Sets the color used for subsequent drawing operations.
+     * @param color the drawing color
+     */
     public void setLineColor(Color color) {
         this.getGraphicsContext2D().setStroke(color);
     }
+    /**
+     * Checks whether the canvas contains unsaved modifications.
+     * @return true if the canvas has been modified
+     */
     public boolean isModified() {
         return modified;
     }
+    /**
+     * Updates the modification status of the canvas.
+     * @param value whether the canvas contains unsaved changes
+     */
     public void setModified(boolean value) {
         modified = value;
     }
@@ -296,7 +322,7 @@ public class DrawingCanvas extends Canvas {
         } else if (currentTool == DrawingTool.POLYGON) {
             double displacementX = endX - startX;
             double displacementY = endY - startY;
-            
+
             double radius = Math.hypot(
                 displacementX,
                 displacementY
@@ -381,6 +407,10 @@ public class DrawingCanvas extends Canvas {
         return false;
     }
 
+    /**
+     * Sets the number of points used by the star drawing tool.
+     * @param points the number of star points
+     */
     public void setStarPoints(int points) {
         if (points < 4) {
             throw new IllegalArgumentException(
@@ -391,6 +421,10 @@ public class DrawingCanvas extends Canvas {
         starPoints = points;
     }
 
+    /**
+     * Returns the currently selected drawing tool.
+     * @return the active drawing tool
+     */
     public DrawingTool getCurrentTool() {
         return currentTool;
     }

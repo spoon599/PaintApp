@@ -1,9 +1,25 @@
 package paintapp.utils;
 
+/**
+ * Provides geometry calculations for generating stars and four-point diamond shapes.
+ */
 public final class StarGeometry {
 
     private StarGeometry() {}
 
+    /**
+     * Calculates the vertices of a star centered at the given coordinates.
+     * Four points produce a diamond, while larger point counts alternate
+     * between inner and outer vertices.
+     *
+     * @param centerX the horizontal center of the shape
+     * @param centerY the vertical center of the shape
+     * @param radius the distance from the center to an outer vertex
+     * @param startAngle the starting angle in radians
+     * @param points the number of star points, between 4 and 100
+     * @return an array containing the x and y coordinates of the vertices
+     * @throws IllegalArgumentException if the point count or radius is invalid
+     */
     public static double[][] createVertices(
             double centerX,
             double centerY,

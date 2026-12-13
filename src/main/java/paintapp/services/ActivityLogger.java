@@ -5,6 +5,11 @@ import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.concurrent.*;
 
+/**
+ * Records application activity in a log file.
+ * Uses a separate worker thread to write events in order
+ * without blocking the application's user interface.
+ */
 public final class ActivityLogger implements AutoCloseable {
 
     private final Path logPath;
@@ -22,10 +27,20 @@ public final class ActivityLogger implements AutoCloseable {
     private static final DateTimeFormatter TIMESTAMP =
         DateTimeFormatter.ofPattern("MM/dd/yyyy HH:mm:ss");
 
+    /**
+     * Creates an activity logger using the specified log file.
+     * @param logPath the destination of the activity log
+     */
     public ActivityLogger(Path logPath) {
         this.logPath = logPath;
     }
 
+    /**
+     * Queues a timestamped activity event to be written to the log file.
+     * Does nothing if the logger has already been closed.
+     * @param filename the name of the associated image file
+     * @param event a description of the activity
+     */
     public synchronized void log(String filename, String event) {
         if (worker.isShutdown()) { // if logger closed, return
             return;
@@ -71,6 +86,9 @@ public final class ActivityLogger implements AutoCloseable {
             .replace('\r', ' ');
     }
 
+    /**
+     * Stops accepting new log events and waits up to five seconds for pending events to finish writing.
+     */
     @Override
     public void close() {
         worker.shutdown(); // stop accepting new log events

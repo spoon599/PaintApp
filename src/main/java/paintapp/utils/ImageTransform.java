@@ -3,8 +3,14 @@ package paintapp.utils;
 import javafx.scene.image.Image;
 import javafx.scene.image.WritableImage;
 
+/**
+ * Provides pixel-based image transformations, including rotation and horizontal or vertical flipping.
+ */
 public final class ImageTransform {
 
+    /**
+     * Represents the available image transformation operations.
+     */
     public enum Transform {
         ROTATE_90,
         ROTATE_180,
@@ -15,6 +21,13 @@ public final class ImageTransform {
 
     private ImageTransform() {}
 
+    /**
+     * Applies the specified transformation to an image without modifying the original image.
+     *
+     * @param source the original image
+     * @param transform the transformation to perform
+     * @return a new image containing the transformed pixels
+     */
     public static WritableImage apply(Image source, Transform transform) {
         int width = (int) source.getWidth();
         int height = (int) source.getHeight();

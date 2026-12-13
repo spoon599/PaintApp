@@ -20,8 +20,12 @@ import javafx.stage.Stage;
 import javafx.scene.control.Alert;
 import javafx.scene.control.ButtonType;
 
+/**
+ * Handles opening and saving image files within the Pain(t) application. 4
+ * Maintains a reference to the current file and manages image format conversion when saving.
+ */
 public class FileService {
-    
+
     private File currentFile;
     private final String autosaveId = UUID.randomUUID().toString();
 
@@ -31,7 +35,7 @@ public class FileService {
      * @return The given image if one was selected, null otherwise
      */
     public Image openImage(Stage stage) {
-        
+
         FileChooser fileChooser = new FileChooser();
         fileChooser.setTitle("Open Image");
         fileChooser.getExtensionFilters().addAll(
@@ -91,7 +95,7 @@ public class FileService {
         }
 
         FileChooser fileChooser = new FileChooser();
-        fileChooser.setTitle("Save Image As"); 
+        fileChooser.setTitle("Save Image As");
         fileChooser.getExtensionFilters().addAll( // add extension filter for image files
             new FileChooser.ExtensionFilter(
                 "PNG",
@@ -118,9 +122,9 @@ public class FileService {
         if (extension == null) {
             String pattern = fileChooser.getSelectedExtensionFilter()
                 .getExtensions().get(0);
-        
+
             extension = pattern.substring(2);
-        
+
             selectedFile = new File(
                 selectedFile.getAbsolutePath() + "." + extension
             );
@@ -136,7 +140,7 @@ public class FileService {
         String warningText = """
             Saving an image may discard metadata and editable drawing information.
             Shapes and text are stored as pixels.
-        
+
             JPG/JPEG also uses lossy compression, which can reduce image quality.
             JPG/JPEG and BMP replace transparent areas with white.
             """;

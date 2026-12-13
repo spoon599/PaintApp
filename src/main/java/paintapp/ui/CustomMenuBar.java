@@ -8,6 +8,10 @@ import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyCodeCombination;
 import javafx.scene.input.KeyCombination;
 
+/**
+ * Creates and organizes the menu bar for the Pain(t) application.
+ * Provides access to individual menu items so their actions can be assigned outside of this class.
+ */
 public class CustomMenuBar {
 
     private final MenuBar menuBar;
@@ -40,7 +44,7 @@ public class CustomMenuBar {
         newItem.setAccelerator(
             new KeyCodeCombination(KeyCode.N, KeyCombination.SHORTCUT_DOWN)
         );
-        
+
         openItem = new MenuItem("Open");
         openItem.setAccelerator(
             new KeyCodeCombination(KeyCode.O, KeyCombination.SHORTCUT_DOWN)

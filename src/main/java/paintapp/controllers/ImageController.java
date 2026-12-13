@@ -18,6 +18,10 @@ import paintapp.classes.overrides.ScrollPane;
 
 import paintapp.utils.ImageTransform;
 
+/**
+ * Manages an image and its associated drawing canvas.
+ * Handles image display, selections, clipboard operations, transformations, and undo and redo history.
+ */
 public class ImageController {
 
     private final ImageView imageView;
@@ -35,7 +39,7 @@ public class ImageController {
     private Rectangle2D selection;
     private Image pendingPaste;
     private Rectangle2D pendingMoveSource;
-    
+
     /**
      * Creates a new ImageController with a default ImageView.
      */
@@ -54,7 +58,7 @@ public class ImageController {
         StackPane.setAlignment(selectionCanvas, Pos.TOP_LEFT);
         StackPane.setAlignment(imageView, Pos.TOP_LEFT);
         StackPane.setAlignment(drawingCanvas, Pos.TOP_LEFT);
-        
+
         // actual image stack
         stackPane = new StackPane();
         stackPane.getChildren().addAll(
@@ -75,7 +79,7 @@ public class ImageController {
         setupSelection();
         setupPaste();
     }
-    
+
     public Image getImage() {
         return imageView.getImage();
     }
@@ -273,7 +277,7 @@ public class ImageController {
         selection = null;
         pendingPaste = null;
         pendingMoveSource = null;
-    
+
         selectionCanvas.getGraphicsContext2D().clearRect(
             0,
             0,
@@ -331,7 +335,7 @@ public class ImageController {
             event.consume();
         });
     }
-    
+
     /**
      * Sets the image displayed in the controller's ImageView.
      * @param image The image to display
@@ -340,7 +344,7 @@ public class ImageController {
         imageView.setImage(image); // apply image (aspect ratio preserved by default)
         drawingCanvas.sizeTo(image);
         stackPane.sizeTo(image);
-        
+
         drawingCanvas.clearDrawings(); // clear the canvas when a new image is set
         clearSelection(); // clear the selection when a new image is set
     }
@@ -384,7 +388,7 @@ public class ImageController {
         );
     }
 
-    
+
 
     /**
      * Returns a snapshot of the current image and drawings as a new image.
@@ -401,7 +405,7 @@ public class ImageController {
             width,
             height
         );
-        
+
         boolean selectionWasVisible = selectionCanvas.isVisible();
         selectionCanvas.setVisible(false);
 
@@ -452,7 +456,14 @@ public class ImageController {
         );
     }
 
-    // rotate or flip the whole canvas or just the selection
+    /**
+     * Applies a transformation to the entire image or its selected area.
+     * Records the previous image for undo and expands the canvas when necessary to accommodate a transformed selection.
+     *
+     * @param operation the transformation to perform
+     * @param selectionOnly whether to transform only the selected area
+     * @return true if the transformation was applied, false if no source image is available
+     */
     public boolean transform(
         ImageTransform.Transform operation,
         boolean selectionOnly
@@ -460,51 +471,51 @@ public class ImageController {
         Image source = selectionOnly
             ? copySelection()
             : getModifiedImage();
-    
+
         // stop if there isn't a selection
         if (source == null) {
             return false;
         }
-    
+
         // keep the selection at its current position
         int x = selectionOnly
             ? (int) Math.floor(selection.getMinX())
             : 0;
-    
+
         int y = selectionOnly
             ? (int) Math.floor(selection.getMinY())
             : 0;
-    
+
         Image result = ImageTransform.apply(source, operation);
-    
+
         // save the current image for undo
         recordBeforeEdit();
-    
+
         if (!selectionOnly) {
             // replace the whole canvas with the changed image
             setImage(result);
         } else {
             Image original = getModifiedImage();
-        
+
             // expand the canvas if the rotated selection needs more room
             int width = Math.max(
                 (int) original.getWidth(),
                 x + (int) result.getWidth()
             );
-        
+
             int height = Math.max(
                 (int) original.getHeight(),
                 y + (int) result.getHeight()
             );
-        
+
             createBlankImage(width, height);
-        
+
             var graphics = drawingCanvas.getGraphicsContext2D();
             graphics.save();
-        
+
             // put the original image back
             graphics.drawImage(original, 0, 0);
-        
+
             // cover the old selection with white
             graphics.setFill(Color.WHITE);
             graphics.fillRect(
@@ -513,11 +524,11 @@ public class ImageController {
                 source.getWidth(),
                 source.getHeight()
             );
-        
+
             // draw the changed selection
             graphics.drawImage(result, x, y);
             graphics.restore();
-        
+
             // move the selection outline around the changed area
             selectionStartX = x;
             selectionStartY = y;
@@ -526,10 +537,10 @@ public class ImageController {
                 y + result.getHeight()
             );
         }
-    
+
         // the image now has unsaved changes
         drawingCanvas.setModified(true);
         return true;
     }
-    
+
 }

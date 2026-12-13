@@ -11,6 +11,10 @@ import javax.imageio.ImageIO;
 import javafx.embed.swing.SwingFXUtils;
 import javafx.scene.image.Image;
 
+/**
+ * Hosts a local web gallery containing images selected for sharing.
+ * Images are embedded directly into an HTML page.
+ */
 public class WebServer {
 
     private HttpServer server;
