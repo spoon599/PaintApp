@@ -26,6 +26,7 @@ GitHub Release:
 https://github.com/spoon593/PaintApp/releases/tag/v1.0.0
 
 Final Demo Video:
+https://youtu.be/OQWm42o2Q_Q
 
 Requirements:
   * Java 21

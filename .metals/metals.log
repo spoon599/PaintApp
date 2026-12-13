@@ -1478,3 +1478,8 @@ WARNING: Unmatched cancel notification for request id 1861
 2026.12.13 04:41:24 WARN  Running javac-semanticdb failed for file:///C:/Users/nolan/OneDrive/Documents/CS%20250/PaintApp/src/main/java/paintapp/Main.java. Output:
 
 2026.12.13 04:41:50 INFO  no build target found for C:\Users\nolan\OneDrive\Documents\CS 250\PaintApp\src\main\java\paintapp\Main.java. Using fallback presentation compiler.
+2026.12.13 04:43:32 INFO  no build target found for C:\Users\nolan\OneDrive\Documents\CS 250\PaintApp\src\main\java\paintapp\Main.java. Using fallback presentation compiler.
+2026.12.13 04:47:35 INFO  no build target found for C:\Users\nolan\OneDrive\Documents\CS 250\PaintApp\src\main\java\paintapp\services\WebServer.java. Using fallback presentation compiler.
+2026.12.13 04:47:35 WARN  no build target for: C:\Users\nolan\OneDrive\Documents\CS 250\PaintApp\src\main\java\paintapp\services\WebServer.java
+2026.12.13 04:47:35 INFO  no build target found for C:\Users\nolan\OneDrive\Documents\CS 250\PaintApp\src\main\java\paintapp\services\WebServer.java. Using fallback presentation compiler.
+2026.12.13 05:08:32 INFO  no build target found for C:\Users\nolan\OneDrive\Documents\CS 250\PaintApp\src\main\java\paintapp\services\WebServer.java. Using fallback presentation compiler.
